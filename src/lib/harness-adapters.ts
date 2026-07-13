@@ -99,6 +99,30 @@ const CURATED_ADAPTERS: CompatibilityAdapter[] = [
     installHint: "Install OpenClaw with `npm install -g openclaw@latest`, then connect or create an agent under ~/.openclaw/agents.",
     source: "bundled",
   },
+  // LOCAL STAND-IN: GopherMind is chat-driven by the daemon today (its
+  // ~/.coven/adapters manifest loads + `coven run gophermind --stream-json`
+  // works), but it isn't in the synced registry yet — its coven-runtimes PR is
+  // still open. Curating it here flips isTrustedChatHarness on so Cave will
+  // native-chat it. Remove once the registry PR merges and `pnpm sync:runtimes`
+  // brings it in via REGISTRY_ADAPTERS.
+  {
+    id: "gophermind",
+    label: "GopherMind",
+    binary: "gophermind",
+    chatSupported: true,
+    installHint:
+      "brew install jbrahy/tap/gophermind — or build from https://github.com/jbrahy/gophermind.com",
+    source: "bundled",
+  },
+  {
+    id: "gophermind-plan",
+    label: "GopherMind (read-only)",
+    binary: "gophermind",
+    chatSupported: true,
+    installHint:
+      "brew install jbrahy/tap/gophermind — or build from https://github.com/jbrahy/gophermind.com",
+    source: "bundled",
+  },
 ];
 
 // Registry-accepted runtimes (synced from OpenCoven/coven-runtimes by
